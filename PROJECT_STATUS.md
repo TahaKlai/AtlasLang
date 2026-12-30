@@ -20,3 +20,5 @@ Only after success, check for unused v0.1.0, publish the archive and SHA256SUMS,
 download both and run bash scripts/smoke.sh on the download directory.
 The [release list](https://github.com/TahaKlai/AtlasLang/releases) is authoritative
 for publication status. Keep future measurements separate from timing gates.
+
+PowerShell launcher regression verified. Repeat start reported the active URL, repeat stop succeeded and an unrelated test listener retained its port. Reran bash scripts/verify.sh successfully.

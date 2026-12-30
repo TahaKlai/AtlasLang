@@ -94,9 +94,12 @@ class LocalServer(ThreadingHTTPServer):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['stop']:
+    if sys.argv[1:] in (['stop'], ['status']):
+        checking = sys.argv[1] == 'status'
         if not PID.exists():
-            sys.exit('No recorded AtlasLang process here.')
+            if not checking:
+                print('AtlasLang is already stopped in this folder.')
+            sys.exit(1 if checking else 0)
         pid, stamp = PID.read_text().split()
         try:
             handle = os.pidfd_open(int(pid))
@@ -104,6 +107,8 @@ if __name__ == '__main__':
             if ((proc / 'stat').read_text().split()[21] != stamp or
                     (proc / 'cmdline').read_bytes().split(b'\0')[1:] != [bytes(ROOT / 'server.py'), b'']):
                 sys.exit('Process identity changed. Refusing to stop.')
+            if checking:
+                sys.exit(0)
             signal.pidfd_send_signal(handle, signal.SIGTERM)
         except (FileNotFoundError, ProcessLookupError):
             sys.exit('Recorded process no longer running.')
