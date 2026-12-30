@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtlasLang · Playground</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<header><div class="brand"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="#58e0c5" d="M0 31 17 2l5 9-4 7-1-3-9 16zM14 31l11-19 12 19h-8l-4-7-4 7z"/></svg>AtlasLang</div><span class="crumb">/ &nbsp; Playground</span><span id="status" role="status">Connecting</span></header>
+<main>
+<div class="tools">
+<label>Example <select id="example">
+<option value="unwind">Fibonacci · 5</option><option value="mismatch">Type mismatch</option>
+<option value="factorial">Factorial</option><option value="scope">Lexical scope</option>
+<option value="logic">Short circuit</option><option value="fib">Fibonacci · 10</option></select></label>
+<div class="actions">
+<button id="reset">↺ Reset</button><button id="step">↦ Step</button>
+<button id="pause" disabled>Ⅱ Pause</button><button id="run">▶ Run</button>
+</div></div>
+<div class="workspace">
+<section class="source">
+<div class="bar"><strong><b>‹/›</b> Source</strong><small>main.atlas</small></div>
+<div class="editor"><pre id="paint" aria-hidden="true"></pre><textarea id="src" maxlength="8192" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="AtlasLang source"></textarea></div>
+<div class="foot"><span id="check">Checking…</span><span id="location"></span></div>
+</section>
+<section class="inspector">
+<div class="bar"><nav aria-label="Compiler views"><button aria-pressed="true">Bytecode</button><button>Tokens</button><button>AST</button></nav><small id="count"></small></div>
+<div id="listing" tabindex="0"></div>
+</section></div>
+<div class="runtime"><strong>Execution</strong><span id="progress">Ready</span><input type="range" id="seek" aria-label="Recorded instruction" min="0" max="0" value="0" disabled><select id="speed" aria-label="Playback speed"><option value="220">0.5×</option><option value="110" selected>1×</option><option value="35">3×</option><option value="0">Instant</option></select></div>
+<div class="panels">
+<section><div class="bar"><strong><b>›_</b> Output</strong><small id="result"></small></div><pre aria-live="polite" id="out"></pre></section>
+<section><div class="bar"><strong><b>≡</b> Operand stack</strong><small id="size">0</small></div><div id="stack"></div></section>
+<section><div class="bar"><strong><b>◇</b> Call frames</strong><small id="depth">0</small></div><div id="frames"></div></section>
+</div>
+<footer>AtlasLang &nbsp; / &nbsp; OCaml VM<span>Ctrl + Enter &nbsp; Run &nbsp; · &nbsp; F10 &nbsp; Step</span></footer>
+</main><script src="/app.js"></script></html>

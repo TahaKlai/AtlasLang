@@ -1,1 +1,1 @@
-Dune build and runtest passed on Ubuntu 24.04 with OCaml 4.14.1. CLI modes smoke tested. fib(5) returned 5 in 150 steps. Trace stores first 512 snapshots. Next serve the debugger locally.
+Dune tests and HTTP guard checks passed. Chrome desktop and 390px tests with scripts/browser.cjs passed. Pause operates on bounded playback. Next benchmark and verify the Linux archive.
