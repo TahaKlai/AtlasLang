@@ -22,6 +22,12 @@ ASSETS = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascri
 
 class Handler(BaseHTTPRequestHandler):
     server_version = 'Atlas'
+    def handle(self):
+        try:
+            super().handle()
+        except ConnectionError:
+            pass  # Editing cancels in-flight browser requests.
+
     def setup(self):
         super().setup()
         self.connection.settimeout(4)

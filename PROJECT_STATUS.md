@@ -1,1 +1,1 @@
-Dune release benchmark verified outputs 40, minus and 610. python3 scripts/chart.py reproduced the chart. Tree evaluation won all three workloads. Next smoke-test a clean archive and verify CI.
+Regression suite extended with mutual recursion, operand order and bounded REPL input. Dune and both Chrome layouts passed after a pause timing fix. Archive smoke passed on Ubuntu 24.04. Next verify the release commit in CI.
