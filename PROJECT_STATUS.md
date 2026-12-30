@@ -1,1 +1,1 @@
-Language contract and examples ready. Check examples/fib.atlas for 55 after implementing the parser and evaluator.
+OCaml 4.14.1 and Dune 3.14.0 in Ubuntu 24.04. After source scripts/env.sh, dune runtest passed and dune exec ./atlas.exe < examples/fib.atlas printed 55. Reference evaluator only. Next compare compiled execution.

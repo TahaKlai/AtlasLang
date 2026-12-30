@@ -1,0 +1,3 @@
+(library (name engine) (wrapped false) (modules lang))
+(executable (name atlas) (modules atlas) (libraries engine))
+(test (name tests) (modules tests) (libraries engine))
