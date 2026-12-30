@@ -15,3 +15,32 @@ let ()=
   let src="print(1 + true);" in
   try ignore(checked src);assert false with Error(p,k,m)->
     assert(diagnostic src (p,k,m)="type at 1:11: Expected int, got bool. Use an expression of type int\nprint(1 + true);\n          ^")
+
+let outcome f=try Ok(f()) with Error(_,k,_)->Error k
+let compare_engines src=
+  let p=checked src in
+  let a=outcome(fun()->interpret p) and b=outcome(fun()->Vm.execute(Vm.compile p)) in
+  if a<>b then failwith src;a
+let ()=
+  Random.init 50921;
+  let rec gen d=if d=0 then string_of_int(Random.int 12) else
+      Printf.sprintf "(%s %s %s)" (gen(d-1)) [|"+";"-";"*";"/"|].(Random.int 4) (gen(d-1)) in
+  for _=1 to 500 do
+    let x=gen 3 in
+    ignore(compare_engines(Printf.sprintf "fn f(a:int)->int{if a<3{return -a;}else{return a+1;}} print(f(%s));" x))
+  done;
+  assert(compare_engines "fn f(n:int)->int{if n<=1{return n;}return f(n-1)+f(n-2);}print(f(10));"=Ok "55\n");
+  assert(compare_engines "fn f()->int{return f();}print(f());"=Error "limit");
+  assert(compare_engines "print(false && 1/0==0);print(true || false);"=Ok "false\ntrue\n");
+  assert(compare_engines "let x=4;if true {let x=3;print(x);}print(x);"=Ok "3\n4\n");
+  assert(compare_engines "fn log(x:int)->int{print(x);return x;}print(log(1)-log(2));"=Ok "1\n2\n-1\n");
+  assert(compare_engines "fn f(n:int)->int{if n<2{return n;}return f(n-1)+f(n-2);}print(f(30));"=Error "limit")
+
+let ()=
+  let m=Vm.boot(Vm.compile(checked "")) in
+  m.image.code.(0)<-point 0,Vm.Write;
+  assert(outcome(fun()->ignore(Vm.step m))=Error "internal");
+  let big=String.make 4100 'a' in
+  assert(compare_engines (Printf.sprintf "let s=\"%s\"; print(s); print(s); print(s); print(s);" big)=Error "limit");
+  reject "limit" (String.make 8200 ' ');
+  reject "limit" ("print("^String.make 105 '('^"1);")
