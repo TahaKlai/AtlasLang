@@ -1,3 +1,4 @@
 (library (name engine) (wrapped false) (modules lang vm inspect))
 (executable (name atlas) (modules atlas) (libraries engine))
 (test (name tests) (modules tests) (libraries engine))
+(executable (name bench) (modules bench) (libraries engine))

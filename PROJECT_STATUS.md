@@ -1,1 +1,1 @@
-Dune tests and HTTP guard checks passed. Chrome desktop and 390px tests with scripts/browser.cjs passed. Pause operates on bounded playback. Next benchmark and verify the Linux archive.
+Dune release benchmark verified outputs 40, minus and 610. python3 scripts/chart.py reproduced the chart. Tree evaluation won all three workloads. Next smoke-test a clean archive and verify CI.
